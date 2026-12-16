@@ -14,7 +14,10 @@
 - [x] Restore honest recharge urgency; authenticated navbar navigation and mobile layout verified, eight threshold/dismissal tests passed
 - [x] Research and publish 30 distinct relationship and online-conversation articles with truthful platform disclosures
 - [x] Update article discovery and sitemaps; verify all 30 pages, signup CTA, and mobile readability; request site publishing
-- [ ] Confirm hosting deployment is reachable; publication requested but the initial public URL check returned 404
+- [x] Confirm hosting deployment is reachable; published home and existing AI article returned HTTP 200 on 16 December 2026
 - [x] Offer the active ₹999 plan after the fourth reel for reels and live video chat access; browser-verified popup and matching plan navigation
 - [x] State in Terms & Conditions that reels and live video chats are subject to availability; browser-verified wording
 - [x] Lock guests and unpaid users to the first four reels, including deep links and further-scroll attempts; unlock later reels only after a credited recharge; browser-verified with six test reels
+- [x] Research Indian search demand and competing pages across all three selected audiences
+- [x] Publish three original guides and substantially expand three existing articles with source links and truthful disclosures
+- [x] Align search descriptions, article links, and public sitemaps; browser-verified all six articles, 76-guide pagination, signup CTA, and phone layout; 17 tests passed

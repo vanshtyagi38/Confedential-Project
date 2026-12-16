@@ -68,10 +68,14 @@ const SeoPage = () => {
 
   const jsonLd: Record<string, any> = {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": "Article",
+    headline: page.title,
     name: page.title,
     description: page.meta_description,
     url: `https://singletape.lovable.app/${page.slug}`,
+    datePublished: page.created_at,
+    dateModified: page.updated_at,
+    author: { "@type": "Organization", name: "SingleTape" },
     publisher: {
       "@type": "Organization",
       name: "SingleTape",
@@ -115,7 +119,11 @@ const SeoPage = () => {
 
         {/* Content */}
         <main className="max-w-4xl mx-auto px-4 py-8">
+          <nav aria-label="Article navigation" className="mb-4 text-sm text-muted-foreground">
+            <Link to="/" className="underline">Home</Link> / <Link to="/articles" className="underline">All conversation guides</Link>
+          </nav>
           <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{page.title}</h1>
+          <p className="mb-5 text-sm text-muted-foreground">By SingleTape · Updated {new Date(page.updated_at).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</p>
 
           {/* CTA Banner */}
           <div className="border-y border-primary/20 bg-primary/5 py-5 mb-8">
@@ -184,6 +192,7 @@ const SeoPage = () => {
         <footer className="border-t border-border bg-card py-6">
           <div className="max-w-4xl mx-auto px-4 flex flex-wrap gap-4 justify-center text-sm text-muted-foreground">
             <Link to="/" className="hover:text-foreground">Home</Link>
+            <Link to="/articles" className="hover:text-foreground">All guides</Link>
             <Link to="/privacy" className="hover:text-foreground">Privacy</Link>
             <Link to="/terms" className="hover:text-foreground">Terms</Link>
             <Link to="/refund" className="hover:text-foreground">Refund</Link>

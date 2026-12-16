@@ -8,3 +8,6 @@
 - Treat payment return parameters as untrusted; verify stored, user-owned orders and offer payment-status recovery before claiming success so redirects cannot manufacture credits.
 - Grant paid reels access from server-recorded credited recharge orders rather than client flags so successful recharge unlocks the presented benefit.
 - Publish editorial topics through the existing seo_pages records and sitemap functions; disclose AI companionship and link related articles instead of introducing a second publishing system.
+- Use the public /articles directory with database-filtered, deterministic pagination to expose every published guide without fetching growing tables in one response.
+- Keep canonical and social URLs on the verified published origin, and describe the actual AI service and trial rather than implying unlimited free chat or guaranteed anonymity.
+- Keep both existing sitemap functions aligned through the shared XML renderer; paginate published records, exclude protected routes, and derive lastmod only from stored page-specific updates.

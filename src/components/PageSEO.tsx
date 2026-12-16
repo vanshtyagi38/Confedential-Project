@@ -12,8 +12,8 @@ const PageSEO = ({ title, description, path = "" }: PageSEOProps) => (
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    {path && <link rel="canonical" href={`https://singletape.in${path}`} />}
-    {path && <meta property="og:url" content={`https://singletape.in${path}`} />}
+    {path && <link rel="canonical" href={`https://singletape.lovable.app${path}`} />}
+    {path && <meta property="og:url" content={`https://singletape.lovable.app${path}`} />}
   </Helmet>
 );
 

@@ -1,35 +1,30 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { renderSeoSitemap, type PublishedSeoEntry } from "../_shared/seo-sitemap.ts";
 
-serve(async (req) => {
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method !== "GET") return new Response("Method not allowed", { status: 405, headers: corsHeaders });
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
     if (!supabaseUrl || !supabaseKey) throw new Error("Missing configuration");
     const supabase = createClient(supabaseUrl, supabaseKey);
 
-    const { data: seoPages, error } = await supabase
-      .from("seo_pages")
-      .select("slug, updated_at")
-      .eq("status", "published")
-      .order("updated_at", { ascending: false });
-    if (error) throw error;
-
-    const baseUrl = "https://singletape.lovable.app";
-
-    let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
-
-    if (seoPages) {
-      for (const page of seoPages) {
-        const lastmod = page.updated_at ? `    <lastmod>${page.updated_at.split("T")[0]}</lastmod>\n` : "";
-        xml += `  <url>\n    <loc>${baseUrl}/${encodeURIComponent(page.slug)}</loc>\n${lastmod}    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
-      }
+    const pages: PublishedSeoEntry[] = [];
+    let offset = 0;
+    while (true) {
+      const { data, error } = await supabase.from("seo_pages").select("slug, updated_at")
+        .eq("status", "published").order("slug").range(offset, offset + 499);
+      if (error) throw error;
+      if (!data?.length) break;
+      pages.push(...data);
+      offset += data.length;
     }
 
-    xml += `</urlset>`;
-
-    return new Response(xml, {
+    return new Response(renderSeoSitemap(pages, true), {
       headers: {
+        ...corsHeaders,
         "Content-Type": "application/xml",
         "Cache-Control": "public, max-age=1800",
         "Access-Control-Allow-Origin": "*",
@@ -37,6 +32,6 @@ serve(async (req) => {
     });
   } catch (e) {
     console.error("sitemap-seo error:", e);
-    return new Response("Error generating SEO sitemap", { status: 500 });
+    return new Response("Error generating SEO sitemap", { status: 500, headers: corsHeaders });
   }
 });

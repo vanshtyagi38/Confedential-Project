@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { BookOpen } from "lucide-react";
 
 interface SeoPageLink {
@@ -11,7 +11,6 @@ interface SeoPageLink {
 
 const FooterBlogGrid = () => {
   const [pages, setPages] = useState<SeoPageLink[]>([]);
-  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchPages = async () => {
@@ -33,20 +32,21 @@ const FooterBlogGrid = () => {
       <div className="flex items-center gap-2 mb-2 px-1">
         <BookOpen className="h-4 w-4 text-primary" />
         <h3 className="text-sm font-bold">📝 Explore Blogs</h3>
+        <Link to="/articles" className="ml-auto text-xs font-semibold text-primary underline">All conversation guides</Link>
       </div>
       <div className="overflow-x-auto pb-2 -mx-1 px-1 scrollbar-hide">
         <div className="flex gap-2" style={{ minWidth: "max-content" }}>
           {pages.map((page) => (
-            <button
+            <Link
               key={page.slug}
-              onClick={() => navigate(`/${page.slug}`)}
+              to={`/${page.slug}`}
               className="flex-shrink-0 rounded-xl border border-border bg-card px-3 py-2.5 text-left transition-all active:scale-95 hover:border-primary/30 max-w-[160px]"
             >
               <p className="text-[11px] font-bold text-foreground line-clamp-3 whitespace-normal">{page.title}</p>
               {page.city && (
                 <p className="text-[9px] text-muted-foreground mt-0.5 truncate">📍 {page.city}</p>
               )}
-            </button>
+            </Link>
           ))}
         </div>
       </div>

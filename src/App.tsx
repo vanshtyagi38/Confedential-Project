@@ -42,6 +42,7 @@ import AdminSeoPageEditor from "./pages/admin/AdminSeoPageEditor";
 import AdminSeoBulk from "./pages/admin/AdminSeoBulk";
 import AdminSeoTemplates from "./pages/admin/AdminSeoTemplates";
 import SeoPage from "./pages/SeoPage";
+import ArticlesPage from "./pages/ArticlesPage";
 import SupportPage from "./pages/SupportPage";
 import ReelsPage from "./pages/ReelsPage";
 import { Loader2 } from "lucide-react";
@@ -124,6 +125,7 @@ const App = () => (
               <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="/terms" element={<TermsPage />} />
               <Route path="/refund" element={<RefundPage />} />
+              <Route path="/articles" element={<ArticlesPage />} />
               <Route path="/:slug" element={<SeoPage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>

@@ -136,15 +136,15 @@ const Index = () => {
 
   return (
     <div className="mx-auto min-h-screen w-full max-w-2xl bg-background pb-24">
-      <PageSEO title="SingleTape – Chat with Crush | Anonymous Chat App" description="India's most fun private chat platform. Talk to amazing people, stay anonymous, stay safe." path="/" />
+      <PageSEO title="SingleTape – AI Friends & Private Chat for Adults" description="Chat with fictional AI friends on SingleTape. For adults 18+: try 30 seconds of free chat, then recharge to continue. Explore conversation and privacy guides." path="/" />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify({
           "@context": "https://schema.org",
           "@type": "FAQPage",
           mainEntity: [
-            { "@type": "Question", name: "What is SingleTape?", acceptedAnswer: { "@type": "Answer", text: "SingleTape is India's most fun private chat platform where you can talk to amazing people, stay anonymous, and stay safe." } },
-            { "@type": "Question", name: "Is SingleTape free to use?", acceptedAnswer: { "@type": "Answer", text: "Yes! You get free minutes when you sign up. You can earn more minutes through referrals, daily streaks, and spin rewards." } },
-            { "@type": "Question", name: "Is my identity safe on SingleTape?", acceptedAnswer: { "@type": "Answer", text: "Absolutely. Your real identity is never shared. You chat anonymously and only share what you choose to." } },
+            { "@type": "Question", name: "What is SingleTape?", acceptedAnswer: { "@type": "Answer", text: "SingleTape offers fictional AI friends and private chat for adults aged 18 and over. It is not a dating or matchmaking agency." } },
+            { "@type": "Question", name: "Is SingleTape free to use?", acceptedAnswer: { "@type": "Answer", text: "New accounts receive 30 seconds of free chat. Continuing requires a paid recharge; check the active package for included minutes." } },
+            { "@type": "Question", name: "Is my identity safe on SingleTape?", acceptedAnswer: { "@type": "Answer", text: "Avoid sharing sensitive personal information. Anonymity is not guaranteed confidentiality; review the Privacy Policy to understand how the service handles data." } },
             { "@type": "Question", name: "How do I earn free minutes?", acceptedAnswer: { "@type": "Answer", text: "Refer friends to earn 5 free minutes per referral. Maintain daily streaks and spin the reward wheel for bonus minutes." } }
           ]
         })}</script>
