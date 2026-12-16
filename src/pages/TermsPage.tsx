@@ -23,6 +23,8 @@ Singletape is a technology platform that enables:
 • random chat matching
 • optional premium features
 
+Access to reels and live video chats is subject to availability. Availability may vary by companion, time, and technical capacity. A recharge does not guarantee a particular companion or uninterrupted access to these features.
+
 The platform is provided for entertainment and social interaction purposes only.
 
 3. Platform Role

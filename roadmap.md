@@ -15,3 +15,5 @@
 - [x] Research and publish 30 distinct relationship and online-conversation articles with truthful platform disclosures
 - [x] Update article discovery and sitemaps; verify all 30 pages, signup CTA, and mobile readability; request site publishing
 - [ ] Confirm hosting deployment is reachable; publication requested but the initial public URL check returned 404
+- [x] Offer the active ₹999 plan after the fourth reel for reels and live video chat access; browser-verified popup and matching plan navigation
+- [x] State in Terms & Conditions that reels and live video chats are subject to availability; browser-verified wording

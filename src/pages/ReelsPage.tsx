@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useReels, type Reel } from "@/hooks/useReels";
 import { ArrowLeft, MessageCircle, Crown, X, VolumeX } from "lucide-react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
@@ -171,24 +171,25 @@ const RechargePopup = ({ onClose }: { onClose: () => void }) => {
           <X className="h-4 w-4 text-white/60" />
         </button>
 
-        <div className="flex items-center gap-3 mb-3">
+        <div className="flex items-center gap-3 mb-3 pr-6">
           <div className="rounded-full bg-primary/20 p-2.5">
             <Crown className="h-6 w-6 text-primary" />
           </div>
           <div>
-            <h3 className="text-base font-bold text-white">Unlock Hot Reels 🔥</h3>
-            <p className="text-xs text-white/60">On your first recharge</p>
+            <h3 className="text-base font-bold text-white">Unlock Reels & Live Video Chats</h3>
+            <p className="text-xs text-white/60">Recharge to keep watching and connecting.</p>
           </div>
         </div>
 
         <div className="rounded-xl bg-primary/10 border border-primary/20 p-3 mb-3">
-          <div className="flex items-baseline justify-between">
+          <div className="flex items-baseline justify-between gap-3">
             <div>
               <p className="text-2xl font-extrabold text-primary">{plan ? `₹${plan.price}` : "Recharge"}</p>
               <p className="text-xs text-muted-foreground">{plan?.label || "Choose an available plan"}</p>
             </div>
-            <div className="text-right text-[10px] text-white/50 space-y-0.5">
+            <div className="text-right text-[10px] text-white/60 space-y-0.5">
               <p>Reels access after recharge</p>
+              <p>Live video chat access</p>
               {plan && <p>{plan.minutes + plan.bonus} chat minutes</p>}
             </div>
           </div>
@@ -198,9 +199,12 @@ const RechargePopup = ({ onClose }: { onClose: () => void }) => {
           onClick={() => navigate(plan ? `/recharge?plan=${encodeURIComponent(plan.plan_id)}` : "/recharge")}
           className="w-full gap-2 rounded-full bg-primary text-primary-foreground font-bold shadow-xl"
         >
-          <Crown className="h-4 w-4" /> {plan ? `Recharge ₹${plan.price} — Unlock Reels` : "Choose Recharge"}
+          <Crown className="h-4 w-4" /> {plan ? `Recharge ₹${plan.price} — Unlock Access` : "Choose Recharge"}
         </Button>
-        <p className="mt-2 text-center text-[9px] text-white/30">One-time · No auto-renewal</p>
+        <p className="mt-2 text-center text-[9px] text-white/40">One-time · No auto-renewal</p>
+        <p className="mt-1 text-center text-[9px] leading-relaxed text-white/50">
+          Reels and live video chats are subject to availability. <Link to="/terms" className="underline underline-offset-2">Terms & Conditions</Link> apply.
+        </p>
       </div>
     </div>
   );
