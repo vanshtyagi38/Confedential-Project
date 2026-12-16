@@ -24,6 +24,7 @@ export type Database = {
           target_id: string | null
           target_type: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           admin_user_id: string
@@ -56,6 +57,7 @@ export type Database = {
           title: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -91,6 +93,7 @@ export type Database = {
           updated_at: string
           window_minutes: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -124,6 +127,7 @@ export type Database = {
           resolved_at: string | null
           threshold_value: number
         }
+        ComputedFields: never
         Insert: {
           alert_type: string
           created_at?: string
@@ -159,6 +163,7 @@ export type Database = {
           status_code: number
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           api_version?: string | null
           created_at?: string
@@ -195,6 +200,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           companion_slug: string
           content: string
@@ -236,6 +242,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_status?: string
           age: number
@@ -286,6 +293,7 @@ export type Database = {
           reason: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           companion_slug: string
           created_at?: string
@@ -314,6 +322,7 @@ export type Database = {
           phone: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           bio?: string | null
           city?: string | null
@@ -361,6 +370,7 @@ export type Database = {
           updated_at: string
           upi_id: string | null
         }
+        ComputedFields: never
         Insert: {
           age: number
           banned_at?: string | null
@@ -418,6 +428,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -450,6 +461,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -478,6 +490,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -501,6 +514,7 @@ export type Database = {
           razorpay_enabled: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           phonepe_enabled?: boolean
@@ -524,6 +538,7 @@ export type Database = {
           p256dh: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           auth_key: string
           created_at?: string
@@ -556,6 +571,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_paise: number
           created_at?: string
@@ -602,6 +618,7 @@ export type Database = {
           tagline: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bonus?: number
           created_at?: string
@@ -650,6 +667,7 @@ export type Database = {
           thumbnail_url: string | null
           video_url: string
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           companion_slug?: string | null
@@ -683,6 +701,7 @@ export type Database = {
           referrer_user_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -711,6 +730,7 @@ export type Database = {
           severity: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           details?: Json | null
@@ -737,6 +757,7 @@ export type Database = {
           slug: string
           viewed_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           slug: string
@@ -768,6 +789,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           content_html?: string
@@ -814,6 +836,7 @@ export type Database = {
           name: string
           title_template: string
         }
+        ComputedFields: never
         Insert: {
           content_prompt?: string
           created_at?: string
@@ -840,6 +863,7 @@ export type Database = {
           sender: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -868,6 +892,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -891,6 +916,7 @@ export type Database = {
           created_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           blocked_id: string
           blocker_id: string
@@ -914,6 +940,7 @@ export type Database = {
           room_id: string
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           created_at?: string
@@ -947,6 +974,7 @@ export type Database = {
           user_a_id: string
           user_b_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -968,6 +996,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           is_online?: boolean
           last_seen?: string
@@ -1007,6 +1036,7 @@ export type Database = {
           user_id: string
           user_status: string
         }
+        ComputedFields: never
         Insert: {
           age: number
           balance_minutes?: number
@@ -1063,6 +1093,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -1085,6 +1116,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current_streak?: number
@@ -1115,6 +1147,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           created_at?: string | null
@@ -1161,7 +1194,10 @@ export type Database = {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
@@ -1194,7 +1230,7 @@ export type Database = {
           read_ct: number
         }[]
       }
-      try_assign_admin: { Args: never; Returns: boolean }
+      try_assign_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
