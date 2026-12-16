@@ -17,3 +17,4 @@
 - [ ] Confirm hosting deployment is reachable; publication requested but the initial public URL check returned 404
 - [x] Offer the active ₹999 plan after the fourth reel for reels and live video chat access; browser-verified popup and matching plan navigation
 - [x] State in Terms & Conditions that reels and live video chats are subject to availability; browser-verified wording
+- [x] Lock guests and unpaid users to the first four reels, including deep links and further-scroll attempts; unlock later reels only after a credited recharge; browser-verified with six test reels

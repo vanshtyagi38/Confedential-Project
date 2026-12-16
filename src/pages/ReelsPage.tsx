@@ -10,6 +10,11 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
+export const FREE_REEL_LIMIT = 4;
+
+export const getVisibleReels = <T,>(reels: T[], hasRecharged: boolean): T[] =>
+  hasRecharged ? reels : reels.slice(0, FREE_REEL_LIMIT);
+
 const ReelItem = ({
   reel,
   isActive,
@@ -163,9 +168,15 @@ const RechargePopup = ({ onClose }: { onClose: () => void }) => {
   const { plan } = useFeaturedRecharge();
   return (
     <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/60 backdrop-blur-sm">
-      <div className="relative mx-3 mb-6 w-full max-w-sm animate-in slide-in-from-bottom-4 rounded-2xl border border-primary/30 bg-black/90 p-5 backdrop-blur-xl">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="reels-recharge-title"
+        className="relative mx-3 mb-6 w-full max-w-sm animate-in slide-in-from-bottom-4 rounded-2xl border border-primary/30 bg-black/90 p-5 backdrop-blur-xl"
+      >
         <button
           onClick={onClose}
+          aria-label="Close recharge offer"
           className="absolute right-3 top-3 rounded-full bg-white/10 p-1"
         >
           <X className="h-4 w-4 text-white/60" />
@@ -176,8 +187,8 @@ const RechargePopup = ({ onClose }: { onClose: () => void }) => {
             <Crown className="h-6 w-6 text-primary" />
           </div>
           <div>
-            <h3 className="text-base font-bold text-white">Unlock Reels & Live Video Chats</h3>
-            <p className="text-xs text-white/60">Recharge to keep watching and connecting.</p>
+            <h3 id="reels-recharge-title" className="text-base font-bold text-white">Unlock Reels & Live Video Chats</h3>
+            <p className="text-xs text-white/60">Your 4 free reels end here. Recharge once to scroll further.</p>
           </div>
         </div>
 
@@ -213,7 +224,7 @@ const RechargePopup = ({ onClose }: { onClose: () => void }) => {
 const ReelsPage = () => {
   const { reels, loading } = useReels();
   const { session } = useAuth();
-  const { data: hasRecharged = false } = useQuery({
+  const { data: hasRecharged = false, isLoading: rechargeAccessLoading } = useQuery({
     queryKey: ["reels-recharge-access", session?.user.id],
     enabled: Boolean(session?.user.id),
     queryFn: async () => {
@@ -224,20 +235,28 @@ const ReelsPage = () => {
   });
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const startIndex = parseInt(searchParams.get("start") || "0", 10);
+  const requestedStart = Number(searchParams.get("start") || "0");
+  const startIndex = Number.isInteger(requestedStart) && requestedStart > 0 ? requestedStart : 0;
   const containerRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(startIndex);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [isMuted, setIsMuted] = useState(true);
   const [showPaywall, setShowPaywall] = useState(false);
 
-  const FREE_REEL_LIMIT = 4;
-
   useEffect(() => {
-    if (containerRef.current && reels.length > 0 && startIndex > 0) {
-      const target = containerRef.current.children[startIndex] as HTMLElement;
-      if (target) target.scrollIntoView({ behavior: "instant" });
+    const container = containerRef.current;
+    if (!container || reels.length === 0 || rechargeAccessLoading) return;
+
+    const accessibleCount = getVisibleReels(reels, hasRecharged).length;
+    const nextIndex = Math.min(startIndex, Math.max(0, accessibleCount - 1));
+    const target = container.children[nextIndex] as HTMLElement | undefined;
+
+    setActiveIndex(nextIndex);
+    if (target) target.scrollIntoView({ behavior: "instant" });
+
+    if (!hasRecharged && reels.length > FREE_REEL_LIMIT && startIndex >= FREE_REEL_LIMIT) {
+      setShowPaywall(true);
     }
-  }, [reels.length, startIndex]);
+  }, [reels, startIndex, hasRecharged, rechargeAccessLoading]);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -256,7 +275,61 @@ const ReelsPage = () => {
       observer.observe(child)
     );
     return () => observer.disconnect();
-  }, [reels]);
+  }, [reels, hasRecharged]);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container || hasRecharged || reels.length <= FREE_REEL_LIMIT) return;
+
+    let touchStartY: number | null = null;
+    const holdAtFourthReel = () => {
+      const fourthReel = container.children[FREE_REEL_LIMIT - 1] as HTMLElement | undefined;
+      if (fourthReel) fourthReel.scrollIntoView({ behavior: "instant" });
+      setActiveIndex(FREE_REEL_LIMIT - 1);
+      setShowPaywall(true);
+    };
+    const handleWheel = (event: WheelEvent) => {
+      if (activeIndex >= FREE_REEL_LIMIT - 1 && event.deltaY > 0) {
+        event.preventDefault();
+        holdAtFourthReel();
+      }
+    };
+    const handleTouchStart = (event: TouchEvent) => {
+      touchStartY = event.touches[0]?.clientY ?? null;
+    };
+    const handleTouchMove = (event: TouchEvent) => {
+      const currentY = event.touches[0]?.clientY;
+      if (
+        activeIndex >= FREE_REEL_LIMIT - 1 &&
+        touchStartY !== null &&
+        currentY !== undefined &&
+        touchStartY - currentY > 8
+      ) {
+        event.preventDefault();
+        holdAtFourthReel();
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (
+        activeIndex >= FREE_REEL_LIMIT - 1 &&
+        (event.key === "ArrowDown" || event.key === "PageDown" || event.key === " ")
+      ) {
+        event.preventDefault();
+        holdAtFourthReel();
+      }
+    };
+
+    container.addEventListener("wheel", handleWheel, { passive: false });
+    container.addEventListener("touchstart", handleTouchStart, { passive: true });
+    container.addEventListener("touchmove", handleTouchMove, { passive: false });
+    container.addEventListener("keydown", handleKeyDown);
+    return () => {
+      container.removeEventListener("wheel", handleWheel);
+      container.removeEventListener("touchstart", handleTouchStart);
+      container.removeEventListener("touchmove", handleTouchMove);
+      container.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [activeIndex, hasRecharged, reels.length]);
 
   if (loading) {
     return (
@@ -266,13 +339,14 @@ const ReelsPage = () => {
     );
   }
 
-  const freeReels = hasRecharged ? reels : reels.slice(0, FREE_REEL_LIMIT);
+  const visibleReels = getVisibleReels(reels, hasRecharged);
 
   return (
     <div className="relative h-[100dvh] w-full bg-black">
       {/* Back button */}
       <button
         onClick={() => navigate(-1)}
+        aria-label="Go back"
         className="fixed left-4 top-4 z-50 rounded-full bg-black/50 p-2 backdrop-blur-sm"
       >
         <ArrowLeft className="h-5 w-5 text-white" />
@@ -280,10 +354,13 @@ const ReelsPage = () => {
 
       <div
         ref={containerRef}
+        role="region"
+        aria-label="Reels viewer"
+        tabIndex={0}
         className="h-full w-full snap-y snap-mandatory overflow-y-scroll"
-        style={{ scrollSnapType: "y mandatory" }}
+        style={{ scrollSnapType: "y mandatory", overscrollBehavior: "contain" }}
       >
-        {freeReels.map((reel, i) => (
+        {visibleReels.map((reel, i) => (
           <div key={reel.id} data-index={i}>
             <ReelItem
               reel={reel}
