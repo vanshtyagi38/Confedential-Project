@@ -1202,6 +1202,13 @@ export type Database = {
         Args: { payload: Json; queue_name: string }
         Returns: number
       }
+      get_online_status: {
+        Args: { p_user_ids: string[] }
+        Returns: {
+          is_online: boolean
+          user_id: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

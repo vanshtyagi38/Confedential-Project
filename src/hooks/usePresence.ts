@@ -1,6 +1,7 @@
 import { useEffect, useCallback, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
+import { fetchOnlineStatus } from "@/hooks/useOnlineStatus";
 
 const HEARTBEAT_INTERVAL = 60_000; // 60s heartbeat for scale
 const DEBOUNCE_MS = 2_000; // Debounce rapid visibility changes
@@ -79,19 +80,5 @@ export function usePresence() {
 }
 
 export function useCompanionPresence() {
-  const getPresenceMap = async (): Promise<Record<string, { is_online: boolean; last_seen: string }>> => {
-    const { data } = await (supabase as any)
-      .from("user_presence")
-      .select("user_id, is_online, last_seen")
-      .eq("is_online", true); // Only fetch online users — uses partial index
-    const map: Record<string, { is_online: boolean; last_seen: string }> = {};
-    if (data) {
-      data.forEach((p: any) => {
-        map[p.user_id] = { is_online: p.is_online, last_seen: p.last_seen };
-      });
-    }
-    return map;
-  };
-
-  return { getPresenceMap };
+  return { getPresenceMap: fetchOnlineStatus };
 }

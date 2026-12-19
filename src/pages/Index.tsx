@@ -16,7 +16,8 @@ import ReelsSection from "@/components/ReelsSection";
 import InstallAppBanner from "@/components/InstallAppBanner";
 import ActiveNow from "@/components/ActiveNow";
 import ActiveUsers from "@/components/ActiveUsers";
-import { supabase } from "@/integrations/supabase/client";
+import { useOnlineStatus } from "@/hooks/useOnlineStatus";
+import { isVisibleOnline } from "@/lib/online-status";
 import GoogleOneTap from "@/components/GoogleOneTap";
 import AuthPromptBanner from "@/components/AuthPromptBanner";
 import RechargeOffer from "@/components/RechargeOffer";
@@ -32,8 +33,6 @@ function shuffleArray<T>(arr: T[], seed: number): T[] {
   return shuffled;
 }
 
-type PresenceMap = Record<string, { is_online: boolean; last_seen: string }>;
-
 const Index = () => {
   const { session, profile } = useAuth();
   const isAuthenticated = !!(session && profile);
@@ -41,33 +40,8 @@ const Index = () => {
   const [filter, setFilter] = useState("All");
   const [activeUsers, setActiveUsers] = useState(28900);
   const [shuffleSeed, setShuffleSeed] = useState(() => Date.now());
-  const [presenceMap, setPresenceMap] = useState<PresenceMap>({});
-
-  // Fetch presence data
-  useEffect(() => {
-    const loadPresence = async () => {
-      const { data } = await (supabase as any).from("user_presence").select("*");
-      if (data) {
-        const map: PresenceMap = {};
-        data.forEach((p: any) => { map[p.user_id] = { is_online: p.is_online, last_seen: p.last_seen }; });
-        setPresenceMap(map);
-      }
-    };
-    loadPresence();
-
-    // Subscribe to presence changes
-    const channel = supabase
-      .channel("presence-grid")
-      .on("postgres_changes", { event: "*", schema: "public", table: "user_presence" }, (payload: any) => {
-        const p = payload.new;
-        if (p) {
-          setPresenceMap(prev => ({ ...prev, [p.user_id]: { is_online: p.is_online, last_seen: p.last_seen } }));
-        }
-      })
-      .subscribe();
-
-    return () => { supabase.removeChannel(channel); };
-  }, []);
+  const presenceUserIds = companions.flatMap(c => c.ownerUserId ? [c.ownerUserId] : []);
+  const presenceMap = useOnlineStatus(presenceUserIds);
 
   // Active user count changes every 1-5 seconds
   useEffect(() => {
@@ -96,12 +70,11 @@ const Index = () => {
   const getCompanionOnlineStatus = (companion: any) => {
     if (!companion.isRealUser || !companion.ownerUserId) {
       // AI companions: randomized online status
-      return { isOnline: true, lastSeen: undefined };
+      return { isOnline: true };
     }
     const p = presenceMap[companion.ownerUserId];
     return {
       isOnline: p?.is_online || false,
-      lastSeen: p?.last_seen,
     };
   };
 
@@ -178,7 +151,7 @@ const Index = () => {
           const status = getCompanionOnlineStatus(companion);
           return (
             <div key={companion.id} className="w-36 shrink-0">
-              <CompanionCard companion={companion} index={i} compact isOnline={status.isOnline} lastSeen={status.lastSeen} />
+              <CompanionCard companion={companion} index={i} compact isOnline={status.isOnline} />
             </div>
           );
         })}
@@ -201,7 +174,7 @@ const Index = () => {
         {filtered.map((companion, i) => {
           const status = getCompanionOnlineStatus(companion);
           return (
-            <CompanionCard key={companion.id} companion={companion} index={i} isOnline={status.isOnline} lastSeen={status.lastSeen} />
+            <CompanionCard key={companion.id} companion={companion} index={i} isOnline={status.isOnline} />
           );
         })}
       </div>
@@ -215,7 +188,7 @@ const Index = () => {
       <InstallAppBanner />
       <EngagementSections />
       <Footer />
-      <CompanionPopup companions={companions} />
+      <CompanionPopup companions={companions.filter(c => isVisibleOnline(c, presenceMap))} />
       <GoogleOneTap />
       <BottomNav />
     </div>

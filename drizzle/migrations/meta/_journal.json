@@ -15,6 +15,13 @@
       "when": 1792821648666,
       "tag": "0001_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797668177273,
+      "tag": "0002_private_presence_online_projection",
+      "breakpoints": true
     }
   ]
 }

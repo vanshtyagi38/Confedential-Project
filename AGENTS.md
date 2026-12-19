@@ -11,3 +11,4 @@
 - Use the public /articles directory with database-filtered, deterministic pagination to expose every published guide without fetching growing tables in one response.
 - Keep canonical and social URLs on the verified published origin, and describe the actual AI service and trial rather than implying unlimited free chat or guaranteed anonymity.
 - Keep both existing sitemap functions aligned through the shared XML renderer; paginate published records, exclude protected routes, and derive lastmod only from stored page-specific updates.
+- Read shared online indicators through the bounded get_online_status projection, never full presence rows or their realtime payloads; refresh discovery with TanStack Query so last-seen timestamps stay owner/admin-only.

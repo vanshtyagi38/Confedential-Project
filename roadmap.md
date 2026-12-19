@@ -22,5 +22,5 @@
 - [x] Publish three original guides and substantially expand three existing articles with source links and truthful disclosures
 - [x] Align search descriptions, article links, and public sitemaps; browser-verified all six articles, 76-guide pagination, signup CTA, and phone layout; 17 tests passed
 
-- [ ] Resolve online-status privacy finding; awaiting owner choice on whether signed-in users may see others’ status and last-seen records
+- [x] Keep signed-in online indicators while restricting full presence records to owners/admins; live access requests and controlled discovery checks passed; 20 tests passed
 - [ ] Confirm the newly requested SEO publication: /articles still showed the older not-found page during the live check; awaiting hosting deployment

@@ -10,7 +10,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-type PresenceMap = Record<string, { is_online: boolean; last_seen: string }>;
+import { isVisibleOnline, type PresenceMap } from "@/lib/online-status";
 
 interface ActiveNowProps {
   companions: Companion[];
@@ -26,16 +26,7 @@ const ActiveNow = ({ companions, presenceMap }: ActiveNowProps) => {
   const [shuffleSeed] = useState(() => Date.now());
 
   const activeCompanions = useMemo(() => {
-    const now = Date.now();
-    const tenMinutes = 10 * 60 * 1000;
-
-    const filtered = companions.filter((c) => {
-      if (!c.isRealUser || !c.ownerUserId) return true;
-      const p = presenceMap[c.ownerUserId];
-      if (!p) return false;
-      if (p.is_online) return true;
-      return now - new Date(p.last_seen).getTime() < tenMinutes;
-    });
+    const filtered = companions.filter(c => isVisibleOnline(c, presenceMap));
 
     // Deterministic shuffle using seed
     const shuffled = [...filtered];

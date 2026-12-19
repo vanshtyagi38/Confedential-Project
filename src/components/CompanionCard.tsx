@@ -8,25 +8,14 @@ interface CompanionCardProps {
   index: number;
   compact?: boolean;
   isOnline?: boolean;
-  lastSeen?: string;
 }
 
-const CompanionCard = ({ companion, index, compact, isOnline, lastSeen }: CompanionCardProps) => {
+const CompanionCard = ({ companion, index, compact, isOnline }: CompanionCardProps) => {
   const navigate = useNavigate();
   const { requireAuth } = useAuthGuard();
 
   const handleChat = () => {
     requireAuth(() => navigate(`/chat/${companion.id}`));
-  };
-
-  const formatLastSeen = (ts: string) => {
-    const diff = Date.now() - new Date(ts).getTime();
-    const mins = Math.floor(diff / 60000);
-    if (mins < 1) return "Just now";
-    if (mins < 60) return `${mins}m ago`;
-    const hrs = Math.floor(mins / 60);
-    if (hrs < 24) return `${hrs}h ago`;
-    return `${Math.floor(hrs / 24)}d ago`;
   };
 
   if (compact) {
@@ -62,7 +51,7 @@ const CompanionCard = ({ companion, index, compact, isOnline, lastSeen }: Compan
         <div className="gradient-card-overlay absolute inset-0" />
         <div className={`absolute left-2 top-2 flex items-center gap-1 rounded-full ${isOnline ? "bg-green-500/90" : "bg-muted-foreground/60"} px-2 py-0.5 backdrop-blur-sm`}>
           <span className={`h-1.5 w-1.5 rounded-full bg-white ${isOnline ? "animate-pulse-soft" : ""}`} />
-          <span className="text-[9px] font-bold text-white">{isOnline ? "ONLINE" : lastSeen ? formatLastSeen(lastSeen) : "OFFLINE"}</span>
+          <span className="text-[9px] font-bold text-white">{isOnline ? "ONLINE" : "OFFLINE"}</span>
         </div>
         <span className="absolute right-2 top-2 rounded-full gradient-primary px-2.5 py-1 text-[10px] font-semibold text-primary-foreground shadow-md">
           {companion.tag}
